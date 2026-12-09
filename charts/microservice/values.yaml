@@ -1,0 +1,30 @@
+application: my-app
+
+image:
+  repository: nginx
+  tag: "1.27"
+
+port: 80
+replicas: 2
+
+resources:
+  cpu: 100m
+  memory: 128Mi
+
+autoscaling:
+  enabled: false
+  min: 2
+  max: 5
+  targetCPU: 70
+
+ingress:
+  enabled: true
+  host: ""
+  tls: true
+  clusterIssuer: selfsigned-issuer
+
+probes:
+  path: /
+
+pdb:
+  maxUnavailable: 1

@@ -1,0 +1,7 @@
+application: payments-api
+replicas: 2
+resources:
+  cpu: 100m
+  memory: 128Mi
+autoscaling:
+  enabled: false
