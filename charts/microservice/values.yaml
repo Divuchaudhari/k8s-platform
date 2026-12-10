@@ -1,4 +1,3 @@
-application: my-app
 
 image:
   repository: nginx
