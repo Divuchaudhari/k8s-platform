@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: payments-api
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: dev
+            namespace: team-a-dev
+          - env: staging
+            namespace: team-a-staging
+          - env: prod
+            namespace: team-a-prod
+  template:
+    metadata:
+      name: 'payments-api-{{.env}}'
+    spec:
+      project: default
+      sources:
+        - repoURL: https://github.com/Divuchaudhari/k8s-platform.git
+          targetRevision: main
+          path: charts/microservice
+          helm:
+            valueFiles:
+              - '$values/apps/payments-api/{{.env}}/values.yaml'
+        - repoURL: https://github.com/Divuchaudhari/k8s-platform.git
+          targetRevision: main
+          ref: values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.namespace}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

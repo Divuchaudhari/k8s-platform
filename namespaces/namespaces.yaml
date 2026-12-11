@@ -13,3 +13,11 @@ metadata:
   labels:
     team: team-a
     environment: prod
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-a-staging
+  labels:
+    team: team-a
+    environment: staging
