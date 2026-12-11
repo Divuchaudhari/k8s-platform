@@ -1,0 +1,7 @@
+application: payments-api
+replicas: 1
+resources:
+  cpu: 100m
+  memory: 128Mi
+ingress:
+  host: payments-api-dev.localtest.me
