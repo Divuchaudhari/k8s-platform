@@ -1,7 +1,10 @@
 application: payments-api
+port: 5000
 replicas: 1
 resources:
   cpu: 100m
-  memory: 128Mi
+  memory: 256Mi
+probes:
+  path: /
 ingress:
   host: payments-api-dev.localtest.me
