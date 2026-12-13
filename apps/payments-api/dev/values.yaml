@@ -8,3 +8,9 @@ ingress:
 image:
   repository: ghcr.io/divuchaudhari/sample-app-python
   tag: 192f43d
+
+autoscaling:
+  enabled: true
+  min: 1
+  max: 4
+  targetCPU: 20
