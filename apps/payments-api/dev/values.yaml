@@ -5,3 +5,6 @@ resources:
   memory: 128Mi
 ingress:
   host: payments-api-dev.localtest.me
+image:
+  repository: ghcr.io/divuchaudhari/sample-app-python
+  tag: 192f43d
