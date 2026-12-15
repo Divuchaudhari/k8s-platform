@@ -10,3 +10,7 @@ controller:
       operator: Equal
       effect: NoSchedule
   watchIngressWithoutClass: true
+  livenessProbe:
+    timeoutSeconds: 5
+  readinessProbe:
+    timeoutSeconds: 5
